@@ -1,0 +1,44 @@
+### 1. Root / Health Check
+GET http://localhost:3001/
+
+### 2. Create Task (POST)
+# @name createTask
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": "Mengerjakan Laporan Modul 9",
+  "description": "Testing CRUD endpoint NestJS dengan REST Client",
+  "dueDate": "2026-12-10T10:00:00.000Z",
+  "priority": "high"
+}
+
+### Variabel otomatis mengambil ID dari response Create Task di atas
+@taskId = {{createTask.response.body.id}}
+
+### 3. Get All Tasks (GET)
+GET http://localhost:3001/tasks
+
+### 4. Get Task by ID (GET)
+GET http://localhost:3001/tasks/{{taskId}}
+
+### 5. Update Task (PATCH)
+PATCH http://localhost:3001/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Mengerjakan Laporan Modul 9 (Selesai)",
+  "done": true
+}
+
+### 6. Delete Task (DELETE)
+DELETE http://localhost:3001/tasks/{{taskId}}
+
+### 7. Test Validasi Error - Body Kosong (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{}
+
+### 8. Test Not Found Error - ID Tidak Ada (404 Not Found)
+GET http://localhost:3001/tasks/id-tidak-ada
