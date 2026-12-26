@@ -1,0 +1,26 @@
+@baseUrl = http://localhost:3001
+
+### Ambil semua task
+GET {{baseUrl}}/tasks
+
+### Tambah task
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Belajar NestJS",
+  "priority": "high"
+}
+
+### Tandai task selesai
+@taskId = {{createTask.response.body.$.id}}
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### Hapus task
+DELETE {{baseUrl}}/tasks/{{taskId}}
