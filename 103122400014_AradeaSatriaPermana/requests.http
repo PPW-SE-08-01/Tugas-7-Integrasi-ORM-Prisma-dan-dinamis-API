@@ -1,0 +1,41 @@
+### Cek status server
+GET http://localhost:3001/
+
+### Ambil semua task (urut terbaru di atas)
+GET http://localhost:3001/tasks
+
+### Tambah task baru (valid)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": "Belajar Prisma + PostgreSQL",
+  "description": "Menghubungkan TasksService ke PostgreSQL menggunakan Prisma ORM",
+  "dueDate": "2026-12-31T00:00:00.000Z",
+  "priority": "high"
+}
+
+### Tambah task gagal validasi (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Ambil satu task berdasarkan id (ganti <id> dengan id hasil POST)
+GET http://localhost:3001/tasks/<id>
+
+### Ambil task yang tidak ada (404 Not Found)
+GET http://localhost:3001/tasks/tidak-ada
+
+### Tandai task selesai (ganti <id> dengan id hasil POST)
+PATCH http://localhost:3001/tasks/<id>
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### Hapus task (204 No Content - ganti <id> dengan id hasil POST)
+DELETE http://localhost:3001/tasks/<id>
