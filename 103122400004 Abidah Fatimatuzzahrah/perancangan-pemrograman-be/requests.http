@@ -1,0 +1,27 @@
+### Ambil semua task
+GET http://localhost:3001/tasks
+
+### Tambah task
+# @name tambah
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{ "title": "Belajar NestJS", "priority": "high" }
+
+### Tandai selesai
+PATCH http://localhost:3001/tasks/{{tambah.response.body.id}}
+Content-Type: application/json
+
+{ "done": true }
+
+### Hapus
+DELETE http://localhost:3001/tasks/{{tambah.response.body.id}}
+
+### Validasi gagal (400)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{ "title": "" }
+
+### Tidak ditemukan (404)
+GET http://localhost:3001/tasks/tidak-ada
