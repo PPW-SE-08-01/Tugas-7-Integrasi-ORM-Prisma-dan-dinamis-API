@@ -18,6 +18,12 @@ Lanjutan dari backend **Task Manager** berbasis **NestJS 12** (ESM / `"type": "m
 
 ```text
 103122400027_Ryvanda/
+├── assets/
+│   ├── crud-dan-filter-dinamis.png
+│   ├── error-handling-p2025.png
+│   ├── migrasi-prisma-postgresql.png
+│   ├── prisma-studio.png
+│   └── struktur-prisma-schema.png
 ├── prisma/
 │   ├── migrations/
 │   │   ├── 20261229030242_init/
@@ -77,6 +83,8 @@ DATABASE_URL="postgresql://postgres:your_password@localhost:5432/ppw_tugas7_db?s
 ```
 
 ### 2. Schema Model `Task` & Enum `Priority` (`prisma/schema.prisma`)
+![Struktur Proyek, prisma/schema.prisma, dan prisma.config.ts](./assets/struktur-prisma-schema.png)
+
 Model `Task` dipetakan ke tabel PostgreSQL `tasks` melalui `@@map("tasks")`, dengan generator ESM (`provider = "prisma-client"`, `output = "../src/generated/prisma"`, `moduleFormat = "esm"`, `importFileExtension = "js"`):
 
 - `id`: `String @id @default(uuid())`
@@ -89,6 +97,8 @@ Model `Task` dipetakan ke tabel PostgreSQL `tasks` melalui `@@map("tasks")`, den
 - `updatedAt`: `DateTime @updatedAt`
 
 ### 3. Migrasi Basis Data (`prisma/migrations/20261229030242_init/migration.sql`)
+![Hasil Migrasi Prisma dan Struktur Tabel PostgreSQL](./assets/migrasi-prisma-postgresql.png)
+
 Perintah `npx prisma migrate dev --name init` menghasilkan migrasi SQL berikut:
 
 ```sql
@@ -141,6 +151,10 @@ Pada `update` dan `remove`, ketika ID tidak ditemukan di tabel `tasks`, Prisma m
 
 ### 2. Pengujian Live HTTP (`curl`) & Verifikasi PostgreSQL (`psql`)
 
+![Pengujian CRUD Persisten dan Filter Dinamis API Tugas 7](./assets/crud-dan-filter-dinamis.png)
+
+![Pengujian Error Handling Prisma P2025, Validasi, dan Test Tugas 7](./assets/error-handling-p2025.png)
+
 ```text
 GET / -> Hello World!
 
@@ -174,6 +188,12 @@ Hasil verifikasi tabel PostgreSQL (`ppw_tugas7_db`) saat kedua data tersimpan:
  Tulis Laporan Modul 10 | low      | t
  Integrasi Prisma ORM   | high     | f
 ```
+
+### 3. Tampilan Data pada Prisma Studio
+
+![Tampilan Tabel tasks di Prisma Studio](./assets/prisma-studio.png)
+
+Prisma Studio (`npx prisma studio --port 5555`) menampilkan ketiga data `Task` yang tersimpan secara permanen di tabel `tasks` pada database PostgreSQL `ppw_tugas7_db` hasil pengujian endpoint `POST /tasks` dan `PATCH /tasks/:id`.
 
 ---
 
