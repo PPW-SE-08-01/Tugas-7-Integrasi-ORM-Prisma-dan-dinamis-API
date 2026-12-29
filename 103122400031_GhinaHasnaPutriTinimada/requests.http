@@ -1,0 +1,28 @@
+@baseUrl = http://localhost:3001
+
+### Ambil semua task
+GET {{baseUrl}}/tasks
+
+### Tambah task
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{ "title": "Belajar NestJS", "priority": "high" }
+
+### Tandai selesai (ganti <id> dengan id hasil POST)
+PATCH {{baseUrl}}/tasks/<id>
+Content-Type: application/json
+
+{ "done": true }
+
+### Hapus
+DELETE {{baseUrl}}/tasks/<id>
+
+### Uji validasi (harus 400)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{ "title": "" }
+
+### Uji 404
+GET {{baseUrl}}/tasks/tidak-ada
