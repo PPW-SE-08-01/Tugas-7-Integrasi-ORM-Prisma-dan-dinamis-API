@@ -1,0 +1,57 @@
+@baseUrl = http://localhost:3001
+
+### 1. Cek Status Server (GET /)
+GET {{baseUrl}}/
+
+### 2. Buat Task Baru (POST /tasks)
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Mengerjakan Tugas 7 PPW",
+  "description": "Integrasi NestJS REST API dengan PostgreSQL dan Prisma ORM",
+  "dueDate": "2026-12-31T10:00:00.000Z",
+  "priority": "high"
+}
+
+### Simpan ID otomatis dari response POST di atas (untuk ekstensi REST Client VS Code)
+@taskId = {{createTask.response.body.id}}
+
+### 3. Ambil Semua Task (GET /tasks)
+GET {{baseUrl}}/tasks
+
+### 4. Ambil Detail Task Berdasarkan ID (GET /tasks/:id)
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### 5. Update Task (PATCH /tasks/:id)
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Mengerjakan Tugas 7 PPW (Selesai)",
+  "done": true
+}
+
+### 6. Hapus Task (DELETE /tasks/:id)
+DELETE {{baseUrl}}/tasks/{{taskId}}
+
+### 7. Uji Validasi Error - Title Kosong (400 Bad Request)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### 8. Uji Validasi Error - Field Tidak Dikenal (400 Bad Request)
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Task valid",
+  "fieldAneh": true
+}
+
+### 9. Uji Error Data Tidak Ditemukan (404 Not Found)
+GET {{baseUrl}}/tasks/id-tidak-ada
