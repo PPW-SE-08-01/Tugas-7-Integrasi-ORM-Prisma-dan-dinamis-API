@@ -4,8 +4,15 @@ node_modules/
 **/node_modules/
 dist/
 **/dist/
+build/
+coverage/
+*.tsbuildinfo
+.env.*
+!.env.example
 .cursor/
 **/.cursor/
 .devin/
 **/.devin/
 *.bak
+.DS_Store
+Thumbs.db
