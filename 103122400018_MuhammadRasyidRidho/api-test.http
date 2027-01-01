@@ -1,0 +1,47 @@
+### Cek Server Root
+GET http://localhost:3001/
+
+### Ambil Semua Task (GET /tasks)
+GET http://localhost:3001/tasks
+
+### Dinamis Query — Filter Priority & Done
+GET http://localhost:3001/tasks?priority=high&done=true
+
+### Dinamis Query — Search & Sorting
+GET http://localhost:3001/tasks?search=prisma&sortBy=createdAt&order=desc
+
+### Tambah Task Baru (POST /tasks)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": "Integrasi Prisma PostgreSQL",
+  "description": "Menyimpan data task secara persisten ke database PostgreSQL",
+  "dueDate": "2026-12-31T00:00:00.000Z",
+  "priority": "high"
+}
+
+### Ambil Detail Task (ganti <id> dengan id hasil POST)
+GET http://localhost:3001/tasks/<id>
+
+### Perbarui Task (PATCH /tasks/:id)
+PATCH http://localhost:3001/tasks/<id>
+Content-Type: application/json
+
+{
+  "done": true
+}
+
+### Hapus Task (DELETE /tasks/:id)
+DELETE http://localhost:3001/tasks/<id>
+
+### Uji Validasi Gagal (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Uji Data Tidak Ditemukan (404 Not Found)
+GET http://localhost:3001/tasks/tidak-ada
