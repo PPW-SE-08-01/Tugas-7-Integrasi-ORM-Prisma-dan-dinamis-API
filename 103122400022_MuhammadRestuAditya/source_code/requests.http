@@ -1,0 +1,38 @@
+### Cek server root
+GET http://localhost:3001/
+
+### Ambil semua task
+GET http://localhost:3001/tasks
+
+### Tambah task
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{ "title": "Belajar Prisma ORM", "description": "Integrasi NestJS dengan PostgreSQL", "priority": "high" }
+
+### Uji validasi judul kosong (400 Bad Request)
+POST http://localhost:3001/tasks
+Content-Type: application/json
+
+{ "title": "" }
+
+### Tandai selesai (ganti <id> dengan id hasil POST)
+PATCH http://localhost:3001/tasks/<id>
+Content-Type: application/json
+
+{ "done": true }
+
+### Uji update id tidak ditemukan (404 Not Found - P2025)
+PATCH http://localhost:3001/tasks/tidak-ada
+Content-Type: application/json
+
+{ "done": true }
+
+### Hapus task (ganti <id> dengan id hasil POST)
+DELETE http://localhost:3001/tasks/<id>
+
+### Uji hapus id tidak ditemukan (404 Not Found - P2025)
+DELETE http://localhost:3001/tasks/tidak-ada
+
+### Uji data tidak ditemukan (404 Not Found)
+GET http://localhost:3001/tasks/tidak-ada
