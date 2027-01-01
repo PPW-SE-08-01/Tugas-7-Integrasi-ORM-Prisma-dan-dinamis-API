@@ -1,0 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#182b3a;background:#f3f7f6;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-width:320px}
+.app{max-width:960px;margin:48px auto;padding:0 24px 60px}
+.app__header{background:linear-gradient(120deg,#153d4b,#287b70);color:white;padding:34px 38px;border-radius:22px;margin-bottom:24px;box-shadow:0 14px 32px #153d4b20}
+.app__header h1{font:800 34px Manrope,sans-serif;margin:0 0 8px;letter-spacing:-1px}.app__subtitle{margin:0;color:#d5ece6}
+.card{background:white;border:1px solid #e1eae7;border-radius:18px;padding:24px;box-shadow:0 6px 18px #203c3510}
+.form{display:grid;gap:18px}.form__row{display:flex;gap:16px;align-items:end}.field{display:grid;gap:8px;font-size:13px;font-weight:700;color:#49616b}.field--grow{flex:1}
+input,select,textarea{font:500 14px 'DM Sans';color:#213a45;background:#f8fbfa;border:1px solid #d8e5e0;border-radius:10px;padding:12px 13px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#2c8c7c;box-shadow:0 0 0 3px #2c8c7c18}textarea{resize:vertical}
+.form__actions{display:flex;justify-content:flex-end}.button{border:0;border-radius:10px;background:#23796d;color:white;font-weight:700;padding:12px 20px;cursor:pointer}.button:hover{background:#195d54}.button:disabled{opacity:.6}
+.alert{background:#fff0ef;color:#9d3730;border:1px solid #f4d0cc;padding:13px 16px;border-radius:12px}.hint{text-align:center;color:#70858b;padding:28px}
+.task-list{list-style:none;padding:0;display:grid;gap:12px}.task{background:white;border:1px solid #e0eae6;border-radius:15px;padding:18px 20px;display:flex;align-items:center;gap:14px}.task__content{flex:1}.task__title{font-weight:700;margin:0 0 5px}.task__description{color:#73858a;font-size:13px;margin:0 0 8px}.task--done .task__title{text-decoration:line-through;color:#879692}.task__meta{font-size:12px;color:#638078}.task__actions{display:flex;gap:8px}.task__actions button{border:1px solid #d7e5e0;background:#f7fbf9;color:#28665d;border-radius:8px;padding:8px 11px;cursor:pointer}.task__actions button:last-child{color:#a74d45}
+@media(max-width:650px){.app{margin:20px auto;padding:0 14px}.app__header{padding:26px}.app__header h1{font-size:28px}.form__row{display:grid;grid-template-columns:1fr}.task{align-items:flex-start;flex-wrap:wrap}.task__actions{width:100%}}
